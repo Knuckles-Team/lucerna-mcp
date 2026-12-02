@@ -67,6 +67,17 @@ class _PerCallBearerAuth(AuthBase):
         r.headers["Authorization"] = f"Bearer {token}"
         return r
 
+    @staticmethod
+    def _mask_token(token: str) -> str:
+        """Return a safely-masked representation for non-auth contexts (logging, repr).
+
+        The real token is sent in the Authorization header above — this helper
+        is for masking tokens when writing logs, __repr__, or debug output.
+        """
+        if len(token) > 10:
+            return f"{token[:6]}****{token[-4:]}"
+        return "****"
+
 
 def raise_for_transport_error(exc: Exception, *, operation: str) -> None:
     """Translate an ``opensearchpy`` transport exception into

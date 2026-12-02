@@ -100,7 +100,7 @@ def _delegated_token(config: dict[str, Any] | None) -> str:
         raise
     except Exception as exc:  # noqa: BLE001 - normalized into one typed error
         raise OpenSearchApiError(
-            f"OIDC token exchange for OpenSearch failed: {type(exc).__name__} — "
+            "OIDC token exchange for OpenSearch failed — "
             "refusing to fall back to a fixed/service credential"
         ) from exc
 
