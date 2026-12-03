@@ -5,6 +5,11 @@ All notable changes to `lucerna-mcp` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.11] - 2026-12-03
+
+### Changed
+- Land the text-search-only contract (CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003): its bound tests now carry the landing trailer.
+
 ## [0.3.10] - 2026-12-03
 
 ### Changed
