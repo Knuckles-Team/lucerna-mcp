@@ -23,17 +23,19 @@ implements the sync loop itself."
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import uuid
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from fastmcp import FastMCP
 from pydantic import Field
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Entity,
-    IngestBinding,
     IngestError,
     KnowledgeIngest,
     current_ingest,
@@ -41,7 +43,15 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("lucerna_mcp.kg")
 
-_BINDING = IngestBinding(connector="lucerna-mcp", stream="opensearch")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("lucerna-mcp", "opensearch")
 
 _ENTITY_RESERVED_KEYS = frozenset({"id", "node_type"})
 

@@ -15,6 +15,8 @@ from typing import Any
 
 import pytest
 from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract
+from lucerna_mcp.kg_ingest import CONTRACT
 from medulla.generated.source_ingestion import SourceIngestionRequest
 
 from lucerna_mcp.kg_ingest import _indexing_run_id, record_indexing_run
@@ -26,6 +28,9 @@ class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[SourceIngestionRequest] = []
 
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
+
     async def source_status(self, _connector: str, _stream: str) -> Any:
         return SimpleNamespace(
             connector=_connector, stream=_stream, accepted_checkpoint=None
@@ -34,7 +39,11 @@ class _FakeTransport:
     async def submit(self, request: SourceIngestionRequest) -> Any:
         for record in request.records:
             _payload = getattr(record, "payload", {}) or {}
-            _url = _payload.get("url") or _payload.get("uri") or _payload.get("externalUrl")
+            _url = (
+                _payload.get("url")
+                or _payload.get("uri")
+                or _payload.get("externalUrl")
+            )
             if _url:
                 _v = str(_url)
                 assert _v not in (
@@ -76,7 +85,7 @@ async def test_record_indexing_run_writes_one_indexing_run_node(ingest):
     assert len(request.records) == 1
     assert not request.relationships
     record = request.records[0]
-    assert record.mapping_reference.endswith("mappings/IndexingRun")
+    assert record.mapping_reference == "contract:lucerna-mcp#IndexingRun"
     assert record.payload["indexPattern"] == "kg-homelab-document"
     assert record.payload["status"] == "requested"
     assert record.payload["requestedBy"] == "ca-e2e"
