@@ -2,9 +2,9 @@
 
 
 def test_startup():
-    import lucerna_mcp.api_client  # noqa: F401
-    import lucerna_mcp.auth  # noqa: F401
-    import lucerna_mcp.kg_ingest  # noqa: F401
-    import lucerna_mcp.mcp.mcp_opensearch  # noqa: F401
-    import lucerna_mcp.mcp_server  # noqa: F401
-    import lucerna_mcp.models  # noqa: F401
+    import lucerna_mcp.api_client
+    import lucerna_mcp.auth
+    import lucerna_mcp.kg_ingest
+    import lucerna_mcp.mcp.mcp_opensearch
+    import lucerna_mcp.mcp_server
+    import lucerna_mcp.models

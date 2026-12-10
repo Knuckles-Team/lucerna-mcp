@@ -105,7 +105,7 @@ async def test_record_indexing_run_never_swallows_a_write_failure(ingest):
     async def _failing_submit(_request: SourceIngestionRequest) -> Any:
         raise IngestError("engine unavailable")
 
-    transport.submit = _failing_submit  # type: ignore[method-assign]
+    transport.submit = _failing_submit
 
     with pytest.raises(IngestError):
         await record_indexing_run("kg-*", ingest=service)

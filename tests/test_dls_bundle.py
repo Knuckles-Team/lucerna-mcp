@@ -83,4 +83,4 @@ def test_rendering_entry_missing_required_field_is_rejected():
 
 def test_bundle_must_be_an_object():
     with pytest.raises(OpenSearchApiError, match="JSON object"):
-        _validate_dls_bundle(["not", "a", "dict"])  # type: ignore[arg-type]
+        _validate_dls_bundle(["not", "a", "dict"])

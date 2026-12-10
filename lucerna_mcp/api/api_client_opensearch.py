@@ -99,14 +99,14 @@ class OpenSearchApi:
     def _perform(self, method: str, url: str, body: Any = None) -> Any:
         try:
             return self._client.transport.perform_request(method, url, body=body)
-        except Exception as exc:  # noqa: BLE001 - normalized below
+        except Exception as exc:  # normalized below
             raise_for_transport_error(exc, operation=f"{method} {url}")
 
     # ── cluster / plugin introspection ────────────────────────────────────
     def cluster_health(self) -> dict[str, Any]:
         try:
             return self._client.cluster.health()
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation="cluster_health")
 
     # ── index admin (typed OntologyActions per DEC-CA-07) ─────────────────
@@ -115,7 +115,7 @@ class OpenSearchApi:
     ) -> dict[str, Any]:
         try:
             return self._client.indices.create(index=index, body=body or {})
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             if (
                 isinstance(exc, TransportError)
                 and getattr(exc, "status_code", None) == 400
@@ -137,7 +137,7 @@ class OpenSearchApi:
             return self._client.indices.put_mapping(
                 index=index, body={"properties": properties}
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation=f"update_mapping({index})")
 
     def manage_alias(self, actions: list[dict[str, Any]]) -> dict[str, Any]:
@@ -148,13 +148,13 @@ class OpenSearchApi:
         """
         try:
             return self._client.indices.update_aliases(body={"actions": actions})
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation="manage_alias")
 
     def get_aliases(self, index: str = "*") -> dict[str, Any]:
         try:
             return self._client.indices.get_alias(index=index)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation=f"get_aliases({index})")
 
     def update_settings(self, index: str, settings: dict[str, Any]) -> dict[str, Any]:
@@ -162,7 +162,7 @@ class OpenSearchApi:
             return self._client.indices.put_settings(
                 index=index, body={"index": settings}
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation=f"update_settings({index})")
 
     def rollover(
@@ -176,13 +176,13 @@ class OpenSearchApi:
             return self._client.indices.rollover(
                 alias=target, body={"conditions": conditions or {}}
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation=f"rollover({alias})")
 
     def delete_index(self, index: str) -> dict[str, Any]:
         try:
             return self._client.indices.delete(index=index)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation=f"delete_index({index})")
 
     # ── search (always the calling principal — DLS applies per-request) ──
@@ -199,7 +199,7 @@ class OpenSearchApi:
             body["_source"] = _source
         try:
             return self._client.search(index=index, body=body)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(exc, operation=f"search({index})")
 
     # ── ingest pipelines ───────────────────────────────────────────────────
@@ -208,7 +208,7 @@ class OpenSearchApi:
     ) -> dict[str, Any]:
         try:
             return self._client.ingest.put_pipeline(id=pipeline_id, body=body)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(
                 exc, operation=f"put_ingest_pipeline({pipeline_id})"
             )
@@ -216,7 +216,7 @@ class OpenSearchApi:
     def get_ingest_pipeline(self, pipeline_id: str) -> dict[str, Any]:
         try:
             return self._client.ingest.get_pipeline(id=pipeline_id)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise_for_transport_error(
                 exc, operation=f"get_ingest_pipeline({pipeline_id})"
             )
