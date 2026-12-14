@@ -9,3 +9,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T003 [US3] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003 Text search only.
 - [x] T004 [US4] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004 The pack extends only the core ontology.
 - [x] T005 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R005 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [ ] T006 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R006 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
