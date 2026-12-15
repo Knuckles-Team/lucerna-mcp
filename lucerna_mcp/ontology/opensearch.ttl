@@ -39,6 +39,12 @@
     rdfs:domain core:IndexingRun ;
     rdfs:range core:SearchIndex .
 
+:citesCapture a owl:ObjectProperty ;
+    rdfs:label "cites capture" ;
+    rdfs:comment "Links a core:SearchResult to the shared web-capture key node of the page its hit names (link contract source-citation-link, role reference). The key is the digest of the canonical page address." ;
+    rdfs:subPropertyOf core:citesCapture ;
+    rdfs:domain core:SearchResult .
+
 <https://knuckles-team.github.io/ontology/connector/opensearch> a owl:Ontology ;
     rdfs:label "OpenSearch Ontology" ;
     rdfs:comment """OpenSearch search-tier topology — indices, aliases, and

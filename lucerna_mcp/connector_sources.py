@@ -22,6 +22,29 @@ SOURCES: tuple[Any, ...] = (
         text_field="index",
         title_field="alias",
     ),
+    source_meta(
+        tool="opensearch_search",
+        source_id="search-results",
+        record_type="SearchResult",
+        id_field="_id",
+        arguments={
+            "index": "kg-current",
+            "query": {"match_all": {}},
+            "size": 100,
+        },
+        edges=[
+            {
+                "relationship": "citesCapture",
+                "target_field": "_source.url",
+                "contract": "source-citation-link",
+                "role": "reference",
+            }
+        ],
+        records_path="hits.hits",
+        server="lucerna-mcp",
+        text_field="_index",
+        title_field="_id",
+    ),
 )
 
 SCHEMA_MAPPINGS = {
@@ -32,6 +55,10 @@ SCHEMA_MAPPINGS = {
     "SearchAlias": {
         "fields": {},
         "ontology_class": None,
+    },
+    "SearchResult": {
+        "fields": {},
+        "ontology_class": "SearchResult",
     },
     "SearchIndex": {
         "fields": {},
@@ -49,6 +76,11 @@ RESOURCES = (
         "id_prefix": "searchalias",
         "label": "Search Alias",
         "name": "SearchAlias",
+    },
+    {
+        "id_prefix": "searchresult",
+        "label": "Search Result",
+        "name": "SearchResult",
     },
     {
         "id_prefix": "searchindex",
