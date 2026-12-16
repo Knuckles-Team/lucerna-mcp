@@ -1,0 +1,32 @@
+{
+  "topic": "lucerna-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "ONLY client factory in the package; there is no fallback path."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "lucerna-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "The graph engine holds native vectors; this package serves OpenSearch text (BM25) search only."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Format code using ruff format ."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Lint code using ruff check ."
+    }
+  ]
+}
