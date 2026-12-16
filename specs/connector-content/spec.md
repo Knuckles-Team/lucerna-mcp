@@ -108,3 +108,5 @@ The search result classes join with the classes other fleet connectors serve thr
 | FR-002 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-003 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004` | plan.md Production caller chain | T-004 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009; it resolves against pipelines' main when its hosting PR merges).
