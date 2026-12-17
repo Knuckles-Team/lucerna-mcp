@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T008 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R008 Search tier operator agent.
 - [ ] T009 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009 Search administrator agent: create, tune, alias, roll over and retire indexes and apply access policy.
 - [ ] T010 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010 Search analyst agent: find indexed knowledge-graph content with lexical search.
+- [ ] T011 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
