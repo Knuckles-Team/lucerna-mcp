@@ -1,10 +1,51 @@
 # Configuration
 
-See the [README's Environment Variables table](../README.md#environment-variables)
-for the full, authoritative list — the code (`auth.py`, `mcp/mcp_opensearch.py`,
-`kg_ingest.py`) is the source of truth; `.env.example`, every `mcp_config*.json`,
-`docker/*compose*.yml`, and this table must all match it exactly (enforced by
+The code (`auth.py`, `mcp/mcp_opensearch.py`, `kg_ingest.py`) is the source of
+truth; `.env.example`, every `mcp_config*.json`, `docker/*compose*.yml`, and the
+table below must all match it exactly (enforced by
 `python -m scion_sdk.mcp.check_env_var_drift --check`).
+
+## Settings
+
+| Setting | Required | Notes |
+|---|---|---|
+| `OPENSEARCH_URL` | recommended | Bare OpenSearch origin. Defaults to `http://localhost:9200`. |
+| `ENABLE_DELEGATION` | yes | Must be `True`: this package has no other credential path. |
+| `OIDC_CONFIG_URL` | yes | OIDC discovery document URL (shared scion-sdk MCP surface). |
+| `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET_REF` | yes | Confidential client used for the RFC 8693 token exchange. |
+| `OPENSEARCH_KEYCLOAK_CLIENT_ID` | no | Audience of the delegated token. Defaults to `opensearch`; an audience passed at MCP startup takes precedence. |
+| `OPENSEARCH_TLS_PROFILE` / `OPENSEARCH_TLS_PROFILE_REF` | no | Named outbound TLS trust policy. Certificate verification stays on. |
+| `OPENSEARCHTOOL` | no | Toggle for the index, search, pipelines and security tools. Default `True`; set `False` to disable them. |
+| `INGESTTOOL` | no | Toggle for `opensearch_reindex_from_kg`. Default `True`. |
+| `MCP_TOOL_MODE` | no | Tool surface: `intent`, `condensed`, `verbose` or `both` (inherited from scion-sdk). |
+
+Transport, port, telemetry and authorization settings shared by every connector
+come from the SDK (see the scion-sdk documentation).
+
+Limits: `opensearch_search` is BM25 text search only and returns at most 100
+hits per call, whatever size is requested.
+
+Minimal stdio client configuration (fill the secret reference through your
+launcher; never inline a secret):
+
+```json
+{
+  "mcpServers": {
+    "lucerna-mcp": {
+      "command": "uv",
+      "args": ["run", "lucerna-mcp"],
+      "env": {
+        "OPENSEARCH_URL": "https://opensearch.example.com:9200",
+        "ENABLE_DELEGATION": "True",
+        "OIDC_CONFIG_URL": "https://idp.example.com/realms/example/.well-known/openid-configuration",
+        "OIDC_CLIENT_ID": "<client id>",
+        "OIDC_CLIENT_SECRET_REF": "<secret reference>",
+        "OPENSEARCH_KEYCLOAK_CLIENT_ID": "opensearch"
+      }
+    }
+  }
+}
+```
 
 ## Delegation is not optional
 
