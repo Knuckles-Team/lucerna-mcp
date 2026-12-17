@@ -1,322 +1,82 @@
-# Lucerna MCP
-## CLI or API | MCP
+# Lucerna
 
-![PyPI - Version](https://img.shields.io/pypi/v/lucerna-mcp)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/lucerna-mcp)
-![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/lucerna-mcp)
-![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/lucerna-mcp)
-![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/lucerna-mcp)
-![PyPI - License](https://img.shields.io/pypi/l/lucerna-mcp)
-![GitHub](https://img.shields.io/github/license/Knuckles-Team/lucerna-mcp)
-![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/lucerna-mcp)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/lucerna-mcp)
-![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Knuckles-Team/lucerna-mcp)
-![GitHub issues](https://img.shields.io/github/issues/Knuckles-Team/lucerna-mcp)
-![GitHub top language](https://img.shields.io/github/languages/top/Knuckles-Team/lucerna-mcp)
-![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/lucerna-mcp)
-![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/lucerna-mcp)
-![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/lucerna-mcp)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/lucerna-mcp)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/lucerna-mcp)
+[Pages](https://knuckles-team.github.io/lucerna-mcp/) | [Canopy](https://knuckles-team.github.io/architecture/#repo=lucerna-mcp) | [Organization](https://knuckles-team.github.io/)
 
-> **Documentation** — Installation, deployment, and usage across the API, CLI, MCP,
-> and A2A agent interfaces are maintained in the
-> [official documentation](https://knuckles-team.github.io/lucerna-mcp/).
+[![PyPI](https://img.shields.io/pypi/v/lucerna-mcp)](https://pypi.org/project/lucerna-mcp/) [![License](https://img.shields.io/pypi/l/lucerna-mcp)](LICENSE) [![CI](https://github.com/Knuckles-Team/lucerna-mcp/actions/workflows/connector.yml/badge.svg)](https://github.com/Knuckles-Team/lucerna-mcp/actions/workflows/connector.yml)
 
----
+Search the knowledge graph's OpenSearch index and manage its indexes, aliases, ingest pipelines and document-level access rules, always as the person asking.
 
-## Overview
-`lucerna-mcp` exposes a standardized interface to the platform's OpenSearch
-deployment (CA-50, `http://localhost:9200`) via the Model Context Protocol —
-index/alias/mapping/settings/rollover admin, BM25 text search, ingest
-pipeline admin, and document-level-security (DLS) policy read/apply. A
-trigger-only `opensearch_reindex_from_kg` tool records a rebuild request as an
-`:IndexingRun` node; the actual reindex is CA-24's own CDC-fed indexer.
+## What you can ask
 
-**The single hardest invariant this package holds**: every request carries
-the calling principal's own token, attached fresh on every HTTP call — never
-a fixed/service-level credential. `lucerna_mcp.auth.get_client()` is the
-ONLY client factory in the package; there is no fallback path. See
-[Architecture](#architecture) and `AGENTS.md` for how this is enforced
-structurally.
+- Is the search cluster healthy, and which aliases point at which indexes?
+- Find the documents in the kg-current index that mention certificate renewal.
+- Roll the kg-current alias over to a new index and show me the aliases afterwards.
 
-**No vector search.** The graph engine holds native vectors; this package serves OpenSearch text (BM25) search only.
-
----
-
-## MCP
-
-### MCP Tools
-
-| Tool | Group | Purpose |
-|------|-------|---------|
-| `opensearch_cluster_health` | index | Read-only cluster health |
-| `opensearch_create_index` | index | Create an index (idempotent) |
-| `opensearch_update_mapping` | index | Merge field mappings |
-| `opensearch_manage_alias` | index | Add/remove/swap aliases |
-| `opensearch_get_aliases` | index | Read-only alias inspection |
-| `opensearch_update_settings` | index | Update dynamic index settings |
-| `opensearch_rollover` | index | Roll a write alias to a new backing index |
-| `opensearch_delete_index` | index | Remove an index |
-| `opensearch_search` | search | BM25 lexical search (capped at 100 hits) |
-| `opensearch_ingest_pipeline_get` | pipelines | Read an ingest pipeline |
-| `opensearch_ingest_pipeline_put` | pipelines | Create or replace an ingest pipeline |
-| `opensearch_read_dls_rules` | security | Read-only: one role's DLS query |
-| `opensearch_apply_dls_bundle` | security | Validate + apply a CA-16/26-rendered bundle |
-| `opensearch_reindex_from_kg` | ingest | Trigger-only: records an `:IndexingRun` node |
-
-### Available MCP Tools
-
-<!-- MCP-TOOLS-TABLE:START -->
-
-#### Condensed action-routed tools (`MCP_TOOL_MODE=condensed`)
-
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `opensearch_apply_dls_bundle` | `OPENSEARCHTOOL` | Apply a CA-16/26-rendered policy bundle's OpenSearch renderings. |
-| `opensearch_ingest_pipeline` | `OPENSEARCHTOOL` | Read or define an ingest pipeline. |
-| `opensearch_reindex_from_kg` | `INGESTTOOL` | Request a reindex of ``index_pattern`` from the KG's current state. |
-
-#### Verbose 1:1 API-mapped tools (`MCP_TOOL_MODE=verbose` or `both`)
-
-<details>
-<summary>18 per-operation tools — one per public API method (click to expand)</summary>
-
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `opensearch_apply_dls_bundle_rendering` | `OPEN_SEARCH_APITOOL` | Apply ONE already-validated ``renderings.opensearch`` entry. |
-| `opensearch_cluster_health` | `OPEN_SEARCH_APITOOL` | Invoke the cluster_health operation. |
-| `opensearch_create_index` | `OPENSEARCHTOOL` | Invoke the create_index operation. |
-| `opensearch_delete_index` | `OPENSEARCHTOOL` | Invoke the delete_index operation. |
-| `opensearch_get_aliases` | `OPENSEARCHTOOL` | Invoke the get_aliases operation. |
-| `opensearch_get_ingest_pipeline` | `OPEN_SEARCH_APITOOL` | Invoke the get_ingest_pipeline operation. |
-| `opensearch_ingest_pipeline__get` | `MUTATINGTOOL` | Read or define an ingest pipeline. |
-| `opensearch_ingest_pipeline__put` | `MUTATINGTOOL` | Read or define an ingest pipeline. |
-| `opensearch_manage_alias` | `OPENSEARCHTOOL` | Apply one or more alias actions (``{"add": {...}}``/``{"remove": {...}}``). |
-| `opensearch_put_ingest_pipeline` | `OPEN_SEARCH_APITOOL` | Invoke the put_ingest_pipeline operation. |
-| `opensearch_read_dls_rules` | `OPENSEARCHTOOL` | Read one OpenSearch security-plugin role's index permissions/DLS query. |
-| `opensearch_rollover` | `OPENSEARCHTOOL` | Invoke the rollover operation. |
-| `opensearch_search` | `OPENSEARCHTOOL` | Invoke the search operation. |
-| `opensearch_update_mapping` | `OPENSEARCHTOOL` | Invoke the update_mapping operation. |
-| `opensearch_update_settings` | `OPENSEARCHTOOL` | Invoke the update_settings operation. |
-
-</details>
-
-_3 action-routed tool(s) · 18 verbose 1:1 tool(s). Each is enabled unless its `<DOMAIN>TOOL` toggle is set false; `MCP_TOOL_MODE` selects the surface (**`intent` default** — the six verb-tools, granular set loaded on demand · `condensed` action-routed · `verbose` 1:1 · `both`). Auto-generated — do not edit._
-<!-- MCP-TOOLS-TABLE:END -->
-
----
-
-## Environment Variables
-
-<!-- ENV-VARS-TABLE:START -->
-
-#### Package environment variables
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `OPENSEARCH_URL` | `http://localhost:9200` |  |
-| `ENABLE_DELEGATION` | `True` | lucerna-mcp has NO fixed/service-credential fallback — every request carries the calling principal's own token, exchanged for one scoped to the audience below. These flags are the fleet-shared MCP OIDC-delegation surface (scion_sdk.mcp.server_factory / delegated_auth), not lucerna-mcp-specific, but MUST be enabled for this package's tools to work at all: |
-| `OIDC_CONFIG_URL` | `http://localhost:8080/realms/homelab/.well-known/openid-configuration` |  |
-| `OIDC_CLIENT_ID` | — |  |
-| `OIDC_CLIENT_SECRET_REF` | — |  |
-| `OPENSEARCH_KEYCLOAK_CLIENT_ID` | `opensearch` | Audience/scope this package exchanges the caller's token for — defaults to OPENSEARCH_KEYCLOAK_CLIENT_ID if --audience isn't passed at MCP startup. |
-| `OPENSEARCH_TLS_PROFILE` | — |  |
-| `OPENSEARCH_TLS_PROFILE_REF` | — |  |
-| `OPENSEARCHTOOL` | `True` |  |
-| `INGESTTOOL` | `True` |  |
-
-#### Inherited scion-sdk variables (apply to every connector)
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `TRANSPORT` | `stdio` | MCP transport: `stdio` \| `streamable-http` \| `sse` |
-| `HOST` | `127.0.0.1` | Loopback bind host (set an authenticated ingress explicitly) |
-| `PORT` | `8000` | Bind port (HTTP transports) |
-| `MCP_TOOL_MODE` | `intent` | Tool surface: `intent` \| `condensed` \| `verbose` \| `both` |
-| `MCP_ENABLED_TOOLS` | — | Comma-separated tool allow-list |
-| `MCP_DISABLED_TOOLS` | — | Comma-separated tool deny-list |
-| `MCP_ENABLED_TAGS` | — | Comma-separated tag allow-list |
-| `MCP_DISABLED_TAGS` | — | Comma-separated tag deny-list |
-| `EUNOMIA_TYPE` | `none` | Authorization mode: `none` \| `embedded` \| `remote` |
-| `EUNOMIA_POLICY_FILE` | `mcp_policies.json` | Embedded Eunomia policy file |
-| `EUNOMIA_REMOTE_URL` | — | Remote Eunomia authorization server URL |
-| `ENABLE_OTEL` | `False` | Enable OpenTelemetry export |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP collector endpoint |
-| `MCP_CLIENT_AUTH` | — | Outbound MCP child auth: `oidc-client-credentials` \| `basic` \| `none` |
-| `MCP_BASIC_AUTH_USERNAME` | — | HTTP Basic username (`MCP_CLIENT_AUTH=basic`) |
-| `MCP_BASIC_AUTH_PASSWORD_REF` | `secret://identity/mcp-basic-password` | Runtime secret reference for HTTP Basic auth (`MCP_CLIENT_AUTH=basic`) |
-| `DEBUG` | `False` | Verbose logging |
-| `PYTHONUNBUFFERED` | `1` | Unbuffered stdout (recommended in containers) |
-| `MCP_URL` | `http://localhost:8000/mcp` | URL of the MCP server the agent connects to |
-| `PROVIDER` | `openai` | LLM provider for the agent |
-| `MODEL_ID` | `gpt-4o` | Model id for the agent |
-
-_10 package + 22 inherited variable(s). Auto-generated from `.env.example` + the shared scion-sdk set — do not edit._
-<!-- ENV-VARS-TABLE:END -->
-
-| Variable | Required | Notes |
-|----------|----------|-------|
-| `OPENSEARCH_URL` | recommended | Bare OpenSearch origin. Defaults to `http://localhost:9200`. |
-| `ENABLE_DELEGATION` | ✅ | Must be `True` — this package has no other credential path. |
-| `OIDC_CONFIG_URL` | ✅ | OIDC discovery document URL (shared scion-sdk MCP surface). |
-| `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET_REF` | ✅ | Confidential client used for the RFC 8693 token exchange. |
-| `OPENSEARCH_KEYCLOAK_CLIENT_ID` | optional | Delegated-token audience. Defaults to `opensearch`. |
-| `OPENSEARCH_TLS_PROFILE` / `OPENSEARCH_TLS_PROFILE_REF` | optional | Named outbound TLS trust policy. |
-| `OPENSEARCHTOOL` | optional | Tool-group toggle (set `False` to disable the index/search/pipelines/security tools). Default `True`. |
-| `INGESTTOOL` | optional | Tool-group toggle for `opensearch_reindex_from_kg`. Default `True`. |
-| `MCP_TOOL_MODE` | optional | `condensed` \| `verbose` \| `both` \| `intent` (inherited from scion-sdk). |
-
----
-
-## Installation
-
-Pick the extra that matches what the operator want to run:
-
-| Extra | Installs | Use when |
-|-------|----------|----------|
-| `lucerna-mcp[mcp]` | Connector-focused MCP server (`scion-sdk` — FastMCP/FastAPI + `medulla`) | The operator only run the **MCP server** (smallest install / image) |
-| `lucerna-mcp[all]` | Everything (`mcp` + `agent` + `logfire`) | Development / both surfaces |
+## Use it through Arbora
 
 ```bash
-uv pip install "lucerna-mcp[mcp]"
+arbora plugin install --harness <harness>
 ```
 
-### Container images (`:mcp`)
+`<harness>` is one of `claude-code`, `opencode`, `codex`, `grok`. Then ask your harness to find the tools: `find(intent="Lucerna tools")`. Arbora serves this connector as the fleet server `lucerna-mcp`.
 
-One multi-stage `docker/Dockerfile` builds the MCP-only image (`--target mcp`):
+If `find` does not list the tools, the connector is not enabled in your Arbora yet. Ask the operator of your Arbora to enable `lucerna-mcp`, or start it yourself as below.
+
+Without Arbora, install the package and start the server yourself:
 
 ```bash
-docker build --target mcp   -t lucerna-mcp:mcp    .
+pip install lucerna-mcp
+OPENSEARCH_URL=https://opensearch.example.com:9200 lucerna-mcp --transport stdio
 ```
 
----
+## Example
 
-## Usage
-Run the MCP server directly:
+Returns the cluster status and node count; nothing in the cluster changes.
+
+```python
+act(
+    op="fleet.call",
+    params={
+        "server": "lucerna-mcp",
+        "tool": "opensearch_cluster_health",
+        "arguments": {},
+    },
+)
+```
+
+## Tools by purpose
+
+14 tools; 5 only read and change nothing. The last column names every tool that changes or removes data.
+
+| Purpose | What you can do | Tools that change or remove data |
+|---|---|---|
+| Search | Run a text (BM25) query against an index or index pattern, with the caller's own access rules applied. | none |
+| Cluster health | Read the cluster status, node count and shard state. | none |
+| Indexes | Create an index, merge new field mappings, change dynamic settings or delete an index. | `opensearch_create_index`, `opensearch_delete_index`, `opensearch_update_mapping`, `opensearch_update_settings` |
+| Aliases and rollover | Read aliases, add, remove or swap them in one call, and roll an alias over to a new index. | `opensearch_manage_alias`, `opensearch_rollover` |
+| Ingest pipelines | Read an ingest pipeline definition, or create or replace one. | `opensearch_ingest_pipeline_put` |
+| Access rules | Read a role's document-level security rule, and apply a policy bundle that the policy pipeline rendered. | `opensearch_apply_dls_bundle` |
+| Rebuild from the graph | Record a request to rebuild an index from the knowledge graph; it does not rebuild anything itself. | `opensearch_reindex_from_kg` |
+
+## Settings
+
+| Setting | Required | What it does |
+|---|---|---|
+| `OPENSEARCH_URL` | yes | The address of your OpenSearch cluster. |
+| `OPENSEARCH_KEYCLOAK_CLIENT_ID` | no | The audience your identity provider issues tokens for when calls run as the signed-in person. |
+| `OPENSEARCH_TLS_PROFILE` | no | The name of the TLS profile used to trust the cluster's certificate. |
+
+Transport, port, TLS profile and telemetry settings that every connector shares come from the SDK (`SCION_*` and `MCP_*`; see the scion-sdk documentation). Secrets are never written to logs.
+
+## Development
+
 ```bash
-python -m lucerna_mcp
+scripts/bootstrap.sh
+uv run pytest
 ```
 
-### MCP Configuration Example (stdio)
+Architecture and the full environment-variable reference are in [`docs/`](docs/).
 
-```json
-{
-  "mcpServers": {
-    "lucerna-mcp": {
-      "command": "uv",
-      "args": ["run", "lucerna-mcp"],
-      "env": {
-        "MCP_TOOL_MODE": "intent",
-        "OPENSEARCH_URL": "http://localhost:9200",
-        "OPENSEARCHTOOL": "True",
-        "INGESTTOOL": "True",
-        "ENABLE_DELEGATION": "True",
-        "OIDC_CONFIG_URL": "http://localhost:8080/realms/homelab/.well-known/openid-configuration",
-        "OIDC_CLIENT_ID": "",
-        "OIDC_CLIENT_SECRET_REF": "",
-        "OPENSEARCH_KEYCLOAK_CLIENT_ID": "opensearch"
-      }
-    }
-  }
-}
-```
+## License
 
----
-
-## Architecture
-
-`api/api_client_opensearch.py`'s `OpenSearchApi` wraps `opensearchpy.OpenSearch`
-directly (the fleet's one new dependency this package adds). Its transport
-auth is `api/api_client_base.py`'s `_PerCallBearerAuth` — a
-`requests.auth.AuthBase` callable that `opensearchpy`'s
-`RequestsHttpConnection` invokes fresh on EVERY outbound request (checked
-against opensearch-py 3.2.0's own source: `RequestsHttpConnection.__init__`
-assigns `http_auth` directly to `requests.Session.auth`, and `requests` calls
-an `AuthBase.__call__` per request, never once at session construction).
-
-`auth.py`'s `get_client()` is the ONLY client factory in the package. It
-exchanges the calling MCP principal's own token for one scoped to the
-`opensearch` Keycloak client audience via the fleet's shared
-`scion_sdk.mcp.delegated_auth` (RFC 8693 token exchange) — and, unlike
-`gitlab-api`/`twenty-mcp`'s use of the same helper, it has **no fallback to a
-fixed/service credential**: if delegation isn't enabled or the exchange
-fails, it raises. No tool in `mcp/mcp_opensearch.py` or `kg_ingest.py` accepts
-a credential override parameter of any kind.
-
-`mcp/mcp_opensearch.py` registers four tool groups (`index`, `search`,
-`pipelines`, `security`) via one `register_tool_surface(...)` call in
-`mcp_server.py`, matching the fleet's one-registration-call convention.
-`kg_ingest.py` registers the fifth group (`opensearch_reindex_from_kg`,
-tagged `ingest`/`kg`/`kg_ingest`) — a trigger-only tool that records an
-`:IndexingRun` node through the required `native_ingest` (Wire-First)
-authority; it never performs the reindex itself (CA-24 does).
-
-`opensearch_apply_dls_bundle` validates a caller-supplied DEC-CA-04 policy
-bundle's shape (`renderings.opensearch`, `governs: ["M1"]`, `graph`) before
-applying it — this package contains no code path that builds a DLS
-predicate from scratch.
-
----
-
-## Documentation
-See `docs/` for architecture, configuration, and deployment notes, and
-`AGENTS.md` for domain-specific traps (the calling-principal invariant, the
-k-NN-disabled degrade path, and the DLS-bundle-never-hand-authored rule).
-
----
-
-## Repository Owners
-
-<img width="100%" height="180em" src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&hide_border=true&&count_private=true&include_all_commits=true" />
-
-![GitHub followers](https://img.shields.io/github/followers/example)
-![GitHub User's stars](https://img.shields.io/github/stars/example)
-
----
-
-## Contribute
-
-Contributions are welcome! Please ensure code quality by running local checks before submitting pull requests:
-- Format code using `ruff format .`
-- Lint code using `ruff check .`
-- Validate type-safety with `mypy .`
-- Ran test suites using `pytest`
-
-<!-- BEGIN scion-sdk-deployment (generated; do not edit between markers) -->
-
-## Deploy with `scion-sdk-deployment`
-
-Provision this package with the consolidated **`scion-sdk-deployment`**
-workflow. It selects an installed-package, editable-source, or immutable-container
-path; records only runtime secret and TLS-profile references in `AgentConfig`; and
-runs doctor, registration, policy, observability, and rollback gates. Ask your agent
-to **"deploy `lucerna-mcp` with scion-sdk-deployment"**.
-
-| Install mode | Command |
-|------|---------|
-| Installed package | `uv tool install "lucerna-mcp[mcp]"`, then run `lucerna-mcp` |
-| Immutable container | deploy `registry.example.invalid/lucerna-mcp@sha256:<digest>` through the operator-selected orchestrator |
-
-The repository embeds no deployment profile, credential value, certificate path, or
-environment-specific endpoint. Supply those at runtime through `AgentConfig` and the
-configured secret provider.
-
-<!-- END scion-sdk-deployment -->
-
-<!-- GOVERNED-CAPABILITY:START -->
-## Governed capability contract
-
-This package ships a compact canonical skill surface with specialist procedures
-kept as referenced workflows. The current MCP tools, skill metadata,
-`connector_manifest.yml`, ontology, mappings, shapes, fixtures, migrations,
-tool-schema fingerprints, and certification metadata form one versioned
-capability contract. Validate them together; do not rely on stale tool names or
-historical per-task skill wrappers.
-
-Runtime endpoints, credentials, certificate trust, tenant identity, retention,
-and observability policy are deployment inputs and are never packaged values.
-See [Configuration, trust, and privacy](docs/configuration.md) before enabling a
-network transport, connector ingestion, Arbora delegation, or trace export.
-<!-- GOVERNED-CAPABILITY:END -->
+MIT. See [LICENSE](LICENSE).
