@@ -8,6 +8,9 @@ Governing spec: [spec.md](spec.md).
 | T-002 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R002` | `tests/test_surface_contracts.py` | Every ontology class reaches a core class. |
 | T-003 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003` | `tests/test_search.py` | No vector, hybrid or k-NN plugin tool or client method remains. |
 | T-004 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
+| T-005 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `lucerna-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `lucerna-mcp-search-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `lucerna-mcp-search-analyst` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 

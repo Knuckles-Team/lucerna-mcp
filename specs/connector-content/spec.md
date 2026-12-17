@@ -62,6 +62,9 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-002**: Surface completeness. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R002`.
 - **FR-003**: Text search only. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003`.
 - **FR-004**: The pack extends only the core ontology. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004`.
+- **FR-005**: Search tier operator agent. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Search administrator agent: create, tune, alias, roll over and retire indexes and apply access policy. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009`.
+- **FR-007**: Search analyst agent: find indexed knowledge-graph content with lexical search. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010`.
 
 ## Success Criteria
 
@@ -69,6 +72,9 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-002**: The surface audit reports no gap for the ontology, contracts, links and prompts. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R002`.
 - **SC-003**: No vector, hybrid or k-NN plugin tool or client method is served. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003`.
 - **SC-004**: The served Turtle declares none of the listed core terms. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004`.
+- **SC-005**: The prompt `lucerna-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-006**: The prompt `lucerna-mcp-search-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009`.
+- **SC-007**: The prompt `lucerna-mcp-search-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010`.
 
 ## Assumptions
 
@@ -108,3 +114,6 @@ The search result classes join with the classes other fleet connectors serve thr
 | FR-002 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-003 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004` | plan.md Production caller chain | T-004 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-005 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
