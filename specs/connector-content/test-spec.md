@@ -12,6 +12,7 @@ Governing spec: [spec.md](spec.md).
 | T-006 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `lucerna-mcp-search-administrator` has exactly one row and the row names only tools the prompt holds. |
 | T-007 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `lucerna-mcp-search-analyst` has exactly one row and the row names only tools the prompt holds. |
 | T-008 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R011` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
+| T-009 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R012` | `tests/test_first_generation_removed.py` | The served list holds only the `opensearch_` tools; no prompt or contract names a removed tool; every served tool declares an effect. |
 
 ## Row test entries
 

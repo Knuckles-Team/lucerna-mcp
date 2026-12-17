@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T009 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009 Search administrator agent: create, tune, alias, roll over and retire indexes and apply access policy.
 - [ ] T010 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010 Search analyst agent: find indexed knowledge-graph content with lexical search.
 - [ ] T011 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
+- [ ] T012 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R012 One generation of index, search, pipeline and policy tools: serve only the `opensearch_` tools and bind the test.

@@ -123,6 +123,11 @@ def register_opensearch_tools(mcp: FastMCP) -> None:
 
     # ── index admin (typed OntologyActions per DEC-CA-07 — see AGENTS.md for
     #    the ActionSpec-schema blocker status) ────────────────────────────
+    @mcp.tool(tags={"index"})
+    async def opensearch_cluster_health() -> dict[str, Any]:
+        """Read the cluster health: status, node count and shard state (read-only)."""
+        return get_client().cluster_health()
+
     @mcp.tool(
         annotations={
             "title": "Create OpenSearch Index",

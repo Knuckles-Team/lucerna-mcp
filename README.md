@@ -51,6 +51,7 @@ structurally.
 
 | Tool | Group | Purpose |
 |------|-------|---------|
+| `opensearch_cluster_health` | index | Read-only cluster health |
 | `opensearch_create_index` | index | Create an index (idempotent) |
 | `opensearch_update_mapping` | index | Merge field mappings |
 | `opensearch_manage_alias` | index | Add/remove/swap aliases |
@@ -59,7 +60,8 @@ structurally.
 | `opensearch_rollover` | index | Roll a write alias to a new backing index |
 | `opensearch_delete_index` | index | Remove an index |
 | `opensearch_search` | search | BM25 lexical search (capped at 100 hits) |
-| `opensearch_ingest_pipeline` | pipelines | Get/put an ingest pipeline |
+| `opensearch_ingest_pipeline_get` | pipelines | Read an ingest pipeline |
+| `opensearch_ingest_pipeline_put` | pipelines | Create or replace an ingest pipeline |
 | `opensearch_read_dls_rules` | security | Read-only: one role's DLS query |
 | `opensearch_apply_dls_bundle` | security | Validate + apply a CA-16/26-rendered bundle |
 | `opensearch_reindex_from_kg` | ingest | Trigger-only: records an `:IndexingRun` node |

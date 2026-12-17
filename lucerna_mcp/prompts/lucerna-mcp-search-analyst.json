@@ -17,9 +17,7 @@
     "kind": "business-role",
     "business_role": "search analyst",
     "tools": [
-      "lucerna_cluster_health",
-      "lucerna_get_aliases",
-      "lucerna_search",
+      "opensearch_cluster_health",
       "opensearch_get_aliases",
       "opensearch_search"
     ],

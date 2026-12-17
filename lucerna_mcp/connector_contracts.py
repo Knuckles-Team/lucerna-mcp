@@ -12,10 +12,10 @@ from scion_sdk.surface_contracts import (
 CONTRACTS = (
     ToolUseContract(
         task="inspect-search-tier",
-        description="Read cluster health, whether the k-NN plugin works, and the aliases.",
+        description="Read cluster health and the aliases.",
         steps=(
             ToolStep(
-                tool="lucerna_cluster_health",
+                tool="opensearch_cluster_health",
                 params=(),
                 result=("status", "number_of_nodes"),
                 refusals=(
@@ -29,19 +29,6 @@ CONTRACTS = (
             ),
             ToolStep(
                 tool="opensearch_get_aliases",
-                params=("index",),
-                result=("alias", "index"),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                tool="lucerna_get_aliases",
                 params=("index",),
                 result=("alias", "index"),
                 refusals=(
@@ -72,19 +59,6 @@ CONTRACTS = (
                     ),
                 ),
             ),
-            ToolStep(
-                tool="lucerna_search",
-                params=("index", "query", "size", "_source"),
-                result=("hits",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
         ),
     ),
     ToolUseContract(
@@ -94,19 +68,6 @@ CONTRACTS = (
             ToolStep(
                 tool="opensearch_create_index",
                 params=("index", "mappings", "settings"),
-                result=("acknowledged", "index"),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                tool="lucerna_create_index",
-                params=("index", "body"),
                 result=("acknowledged", "index"),
                 refusals=(
                     Refusal(
@@ -131,33 +92,7 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
-                tool="lucerna_update_mapping",
-                params=("index", "properties"),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
                 tool="opensearch_update_settings",
-                params=("index", "settings"),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                tool="lucerna_update_settings",
                 params=("index", "settings"),
                 result=("result",),
                 refusals=(
@@ -215,33 +150,7 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
-                tool="lucerna_manage_alias",
-                params=("actions",),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
                 tool="opensearch_rollover",
-                params=("alias", "conditions", "new_index"),
-                result=("rolled_over", "new_index"),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                tool="lucerna_rollover",
                 params=("alias", "conditions", "new_index"),
                 result=("rolled_over", "new_index"),
                 refusals=(
@@ -286,24 +195,6 @@ CONTRACTS = (
                     Refusal("INDEX_NOT_FOUND", "no index has the name"),
                 ),
             ),
-            ToolStep(
-                tool="lucerna_delete_index",
-                params=("index", "confirm"),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                    Refusal(
-                        "CONFIRMATION_REQUIRED",
-                        "the caller has not confirmed the destructive call",
-                    ),
-                    Refusal("INDEX_NOT_FOUND", "no index has the name"),
-                ),
-            ),
         ),
     ),
     ToolUseContract(
@@ -324,33 +215,7 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
-                tool="lucerna_get_ingest_pipeline",
-                params=("pipeline_id",),
-                result=("processors",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
                 tool="opensearch_ingest_pipeline_put",
-                params=("pipeline_id", "body"),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                tool="lucerna_put_ingest_pipeline",
                 params=("pipeline_id", "body"),
                 result=("result",),
                 refusals=(
@@ -382,19 +247,6 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
-                tool="lucerna_read_dls_rules",
-                params=("role",),
-                result=("index_permissions",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
                 tool="opensearch_apply_dls_bundle",
                 params=("bundle",),
                 result=("result",),
@@ -408,19 +260,6 @@ CONTRACTS = (
                     Refusal(
                         "MALFORMED_BUNDLE",
                         "the bundle lacks renderings or recognized governs",
-                    ),
-                ),
-            ),
-            ToolStep(
-                tool="lucerna_apply_dls_bundle_rendering",
-                params=("role", "index_pattern", "dls_query"),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
                     ),
                 ),
             ),
@@ -451,9 +290,8 @@ LINKS = (
     SurfaceLink(
         task="inspect-search-tier",
         tools=(
-            "lucerna_cluster_health",
+            "opensearch_cluster_health",
             "opensearch_get_aliases",
-            "lucerna_get_aliases",
         ),
         prompts=(
             "lucerna-mcp-operator",
@@ -464,10 +302,7 @@ LINKS = (
     ),
     SurfaceLink(
         task="search-documents",
-        tools=(
-            "opensearch_search",
-            "lucerna_search",
-        ),
+        tools=("opensearch_search",),
         prompts=("lucerna-mcp-operator", "lucerna-mcp-search-analyst"),
         skills=("opensearch-search",),
     ),
@@ -475,11 +310,8 @@ LINKS = (
         task="create-and-tune-index",
         tools=(
             "opensearch_create_index",
-            "lucerna_create_index",
             "opensearch_update_mapping",
-            "lucerna_update_mapping",
             "opensearch_update_settings",
-            "lucerna_update_settings",
             "opensearch_get_aliases",
         ),
         prompts=("lucerna-mcp-operator", "lucerna-mcp-search-administrator"),
@@ -490,9 +322,7 @@ LINKS = (
         tools=(
             "opensearch_get_aliases",
             "opensearch_manage_alias",
-            "lucerna_manage_alias",
             "opensearch_rollover",
-            "lucerna_rollover",
         ),
         prompts=("lucerna-mcp-operator", "lucerna-mcp-search-administrator"),
         skills=("opensearch-index-operations",),
@@ -502,7 +332,6 @@ LINKS = (
         tools=(
             "opensearch_get_aliases",
             "opensearch_delete_index",
-            "lucerna_delete_index",
         ),
         prompts=("lucerna-mcp-operator", "lucerna-mcp-search-administrator"),
         skills=("opensearch-index-operations",),
@@ -511,9 +340,7 @@ LINKS = (
         task="manage-ingest-pipelines",
         tools=(
             "opensearch_ingest_pipeline_get",
-            "lucerna_get_ingest_pipeline",
             "opensearch_ingest_pipeline_put",
-            "lucerna_put_ingest_pipeline",
         ),
         prompts=("lucerna-mcp-operator", "lucerna-mcp-search-administrator"),
         skills=("opensearch-index-operations",),
@@ -522,9 +349,7 @@ LINKS = (
         task="apply-access-policy",
         tools=(
             "opensearch_read_dls_rules",
-            "lucerna_read_dls_rules",
             "opensearch_apply_dls_bundle",
-            "lucerna_apply_dls_bundle_rendering",
         ),
         prompts=("lucerna-mcp-operator", "lucerna-mcp-search-administrator"),
         skills=("opensearch-search",),
@@ -567,3 +392,22 @@ ROLES = (
         tasks=("search-documents", "inspect-search-tier"),
     ),
 )
+
+
+# The effect of each hand-written tool.
+EFFECTS = {
+    "opensearch_apply_dls_bundle": "write",
+    "opensearch_cluster_health": "read",
+    "opensearch_create_index": "write",
+    "opensearch_delete_index": "destructive",
+    "opensearch_get_aliases": "read",
+    "opensearch_ingest_pipeline_get": "read",
+    "opensearch_ingest_pipeline_put": "write",
+    "opensearch_manage_alias": "write",
+    "opensearch_read_dls_rules": "read",
+    "opensearch_reindex_from_kg": "write",
+    "opensearch_rollover": "write",
+    "opensearch_search": "read",
+    "opensearch_update_mapping": "write",
+    "opensearch_update_settings": "write",
+}
