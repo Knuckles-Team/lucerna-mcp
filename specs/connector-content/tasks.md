@@ -8,6 +8,6 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T002 [US2] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R002 Surface completeness.
 - [x] T003 [US3] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003 Text search only.
 - [x] T004 [US4] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004 The pack extends only the core ontology.
-- [x] T005 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R005 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [x] T005 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R005 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T006 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R006 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T007 [US1] CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R007 Declare the reference edge of the search result source on the shared citation contract and bind the tests.
