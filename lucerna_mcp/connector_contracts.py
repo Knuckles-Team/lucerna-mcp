@@ -567,3 +567,16 @@ ROLES = (
         tasks=("search-documents", "inspect-search-tier"),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "opensearch_get_aliases": "read",
+    "opensearch_ingest_pipeline_get": "read",
+    "opensearch_ingest_pipeline_put": "destructive",
+    "opensearch_manage_alias": "destructive",
+    "opensearch_read_dls_rules": "read",
+    "opensearch_search": "read",
+    "opensearch_update_mapping": "write",
+    "opensearch_update_settings": "destructive",
+}
