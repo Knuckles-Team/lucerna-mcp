@@ -9,7 +9,7 @@ Governing spec: [spec.md](spec.md).
 | T-003 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003` | `tests/test_search.py` | No vector, hybrid or k-NN plugin tool or client method remains. |
 | T-004 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
 | T-008 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R011` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
-| T-009 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R012` | `tests/test_first_generation_removed.py` | The served list holds only the `opensearch_` tools; no prompt or contract names a removed tool; every served tool declares an effect. |
+| T-009 | `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R012` | `tests/test_first_generation_removed.py` | The served list holds only the `opensearch_` tools; no prompt or contract names a removed tool; every served tool declares an effect. The previous release's tool names are each served, retired with a declared successor, or declared removed. |
 
 ## Row test entries
 

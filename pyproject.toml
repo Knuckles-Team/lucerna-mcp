@@ -62,6 +62,37 @@ override-dependencies = [
 ]
 
 
+[tool.pipelines]
+# Tool names the connector no longer serves; each points to its successor or says why it was removed:
+#   lucerna_apply_dls_bundle_rendering -> opensearch_apply_dls_bundle
+#   lucerna_cluster_health -> opensearch_cluster_health
+#   lucerna_create_index -> opensearch_create_index
+#   lucerna_delete_index -> opensearch_delete_index
+#   lucerna_get_aliases -> opensearch_get_aliases
+#   lucerna_get_ingest_pipeline -> opensearch_ingest_pipeline_get
+#   lucerna_manage_alias -> opensearch_manage_alias
+#   lucerna_put_ingest_pipeline -> opensearch_ingest_pipeline_put
+#   lucerna_read_dls_rules -> opensearch_read_dls_rules
+#   lucerna_rollover -> opensearch_rollover
+#   lucerna_search -> opensearch_search
+#   lucerna_update_mapping -> opensearch_update_mapping
+#   lucerna_update_settings -> opensearch_update_settings
+retired-tools = [
+  "lucerna_apply_dls_bundle_rendering",
+  "lucerna_cluster_health",
+  "lucerna_create_index",
+  "lucerna_delete_index",
+  "lucerna_get_aliases",
+  "lucerna_get_ingest_pipeline",
+  "lucerna_manage_alias",
+  "lucerna_put_ingest_pipeline",
+  "lucerna_read_dls_rules",
+  "lucerna_rollover",
+  "lucerna_search",
+  "lucerna_update_mapping",
+  "lucerna_update_settings",
+]
+
 [tool.pipelines_hooks.ste]
 exempt = ["specs/*", "specs/**/*"]
 

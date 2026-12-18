@@ -64,3 +64,68 @@ def test_no_prompt_or_contract_names_a_removed_tool() -> None:
 
 def test_every_served_tool_declares_its_effect() -> None:
     assert sorted(_served() - set(EFFECTS)) == []
+
+
+#: Every tool the previous release served, as listed by its `tools/list`.
+PREVIOUS_RELEASE = frozenset(
+    (
+        "lucerna_apply_dls_bundle_rendering",
+        "lucerna_cluster_health",
+        "lucerna_create_index",
+        "lucerna_delete_index",
+        "lucerna_get_aliases",
+        "lucerna_get_ingest_pipeline",
+        "lucerna_manage_alias",
+        "lucerna_put_ingest_pipeline",
+        "lucerna_read_dls_rules",
+        "lucerna_rollover",
+        "lucerna_search",
+        "lucerna_update_mapping",
+        "lucerna_update_settings",
+        "opensearch_apply_dls_bundle",
+        "opensearch_create_index",
+        "opensearch_delete_index",
+        "opensearch_get_aliases",
+        "opensearch_ingest_pipeline_get",
+        "opensearch_ingest_pipeline_put",
+        "opensearch_manage_alias",
+        "opensearch_read_dls_rules",
+        "opensearch_reindex_from_kg",
+        "opensearch_rollover",
+        "opensearch_search",
+        "opensearch_update_mapping",
+        "opensearch_update_settings",
+    )
+)
+
+#: Each retired tool and the served tools that replace it (empty: removed with no successor).
+RETIRED = {
+    "lucerna_apply_dls_bundle_rendering": ('opensearch_apply_dls_bundle',),
+    "lucerna_cluster_health": ('opensearch_cluster_health',),
+    "lucerna_create_index": ('opensearch_create_index',),
+    "lucerna_delete_index": ('opensearch_delete_index',),
+    "lucerna_get_aliases": ('opensearch_get_aliases',),
+    "lucerna_get_ingest_pipeline": ('opensearch_ingest_pipeline_get',),
+    "lucerna_manage_alias": ('opensearch_manage_alias',),
+    "lucerna_put_ingest_pipeline": ('opensearch_ingest_pipeline_put',),
+    "lucerna_read_dls_rules": ('opensearch_read_dls_rules',),
+    "lucerna_rollover": ('opensearch_rollover',),
+    "lucerna_search": ('opensearch_search',),
+    "lucerna_update_mapping": ('opensearch_update_mapping',),
+    "lucerna_update_settings": ('opensearch_update_settings',),
+}
+
+
+def test_retired_tool_names_point_to_their_successors() -> None:
+    """No tool of the previous release is lost without a declared retirement and a served successor."""
+    from scion_sdk.connector_builder.check_tool_parity import declared_retired_tools, lost_tools
+
+    served = _served()
+    repo = Path(__file__).resolve().parents[1]
+    retired = declared_retired_tools(repo)
+    assert retired == set(RETIRED)
+    assert lost_tools(set(PREVIOUS_RELEASE), served, retired) == []
+    assert lost_tools(set(PREVIOUS_RELEASE), served, set()) == sorted(RETIRED)
+    assert not retired & served
+    successors = {name for names in RETIRED.values() for name in names}
+    assert sorted(successors - served) == []
