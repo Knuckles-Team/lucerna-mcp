@@ -56,9 +56,6 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 2. `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R002`: the scion_sdk.connector entry point lucerna-mcp resolves to lucerna_mcp/__init__.py::connector, which serves lucerna_mcp/ontology/opensearch.ttl, lucerna_mcp/prompts and the declarations of lucerna_mcp/connector_contracts.py.
 3. `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R003`: the lucerna-mcp console script serves lucerna_mcp/mcp/mcp_opensearch.py, which registers `opensearch_search` and calls lucerna_mcp/api/api_client_opensearch.py::OpenSearchApi.search.
 4. `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R004`: the ontology loader reads `lucerna_mcp/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
-5. `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `lucerna_mcp/prompts/lucerna-mcp-operator.json` served by the SDK from the package.
-6. `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `lucerna_mcp/prompts/lucerna-mcp-search-administrator.json` served by the SDK from the package.
-7. `CONN-LUCERNA-MCP-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `lucerna_mcp/prompts/lucerna-mcp-search-analyst.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
